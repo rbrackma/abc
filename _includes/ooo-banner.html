@@ -1,0 +1,5 @@
+{% comment %} "Office closed" strip at the very top of every page, only during a closure period (see _plugins/out_of_office.rb). {% endcomment %}{% assign ooo = site.data.out_of_office %}{% if ooo %}{% assign ooo_t = ooo[page.lang] | default: ooo.fr %}
+<div class="ooo-banner" role="status">
+  <div class="wrap">{% include icon-calendar.html %}<span>{{ ooo_t.banner }}</span></div>
+</div>
+{% endif %}

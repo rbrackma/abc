@@ -444,3 +444,59 @@ address {
   letter-spacing: 0.05em;
   font-size: 1.1rem;
 }
+
+/* ---------- Out of office (see _plugins/out_of_office.rb) ---------- */
+/* Thin strip above the header, on every page, only during a closure */
+.ooo-banner {
+  background: $color-ink;
+  color: $color-white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  border-bottom: 2px solid $color-accent;
+
+  .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    text-align: center;
+  }
+
+  .icon {
+    flex-shrink: 0;
+    color: $color-accent;
+  }
+}
+
+/* Notice in the booking card, above the greyed-out buttons */
+.booking-card__closed {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1rem 1.75rem;
+  background: rgba($color-accent, 0.1);
+  border-bottom: 1px solid $color-line;
+  color: $color-ink;
+  font-weight: 600;
+  text-align: left;
+  hyphens: manual;
+
+  .icon {
+    flex-shrink: 0;
+    margin-top: 0.3em;
+    color: $color-accent-dark;
+  }
+}
+
+/* Booking buttons while the office is closed: visible but inactive */
+.btn.is-disabled,
+.btn.is-disabled:hover {
+  background: $color-line;
+  color: $color-ink-soft;
+  cursor: not-allowed;
+  box-shadow: none;
+}

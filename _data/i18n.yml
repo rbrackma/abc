@@ -40,6 +40,15 @@ fr:
     cta_phone: "Demander un rappel"
     footnote_prefix: "La prise de rendez-vous et le paiement sont gérés par"
     footnote_suffix: ", le service de consultation en ligne du Conseil National des Barreaux (« CNB »)."
+  out_of_office:
+    banner: "Le cabinet est fermé du %{from} au %{to} inclus."
+    booking: "La prise de rendez-vous en ligne est à nouveau possible à partir du %{reopen}."
+    date: "%{d}\u00a0%{month} %{year}"
+    date_long: "%{weekday}\u00a0%{d}\u00a0%{month} %{year}"
+    first_day: "1er"
+    months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+    weekdays: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
+
 en:
   role_title: "Attorney & Mediator"
   home_title: "Employment Lawyer & Mediator"
@@ -82,6 +91,14 @@ en:
     cta_phone: "Request a callback"
     footnote_prefix: "Booking and payment are handled by"
     footnote_suffix: ", the online consultation service of the National Council of Bars (\"CNB\")."
+  out_of_office:
+    banner: "The office is closed from %{from} to %{to} inclusive."
+    booking: "Online booking will be available again from %{reopen}."
+    date: "%{d}\u00a0%{month} %{year}"
+    date_long: "%{weekday}\u00a0%{d}\u00a0%{month} %{year}"
+    months: [January, February, March, April, May, June, July, August, September, October, November, December]
+    weekdays: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
+
 es:
   role_title: "Abogada y Mediadora"
   home_title: "Abogada laboralista y Mediadora"
@@ -124,3 +141,10 @@ es:
     cta_phone: "Solicitar llamada"
     footnote_prefix: "La reserva y el pago los gestiona"
     footnote_suffix: ", el servicio de consulta en línea del Consejo Nacional de la Abogacía (\"CNB\")."
+  out_of_office:
+    banner: "El despacho está cerrado del %{from} al %{to}, ambos incluidos."
+    booking: "La reserva en línea volverá a estar disponible a partir del %{reopen}."
+    date: "%{d}\u00a0de %{month} de %{year}"
+    date_long: "%{weekday}\u00a0%{d}\u00a0de %{month} de %{year}"
+    months: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+    weekdays: [domingo, lunes, martes, miércoles, jueves, viernes, sábado]

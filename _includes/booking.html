@@ -16,7 +16,10 @@
         <a class="btn btn--soft booking-card__profile-link" href="https://consultation.avocat.fr/avocat-valbonne/nathalie-brackmann-39440.html" target="_blank" rel="noopener">{{ t.booking.profile_button }}</a>
       </div>
 
-      <div class="booking-card__options">
+      {% assign ooo = site.data.out_of_office %}{% if ooo %}{% assign ooo_t = ooo[page.lang] | default: ooo.fr %}
+      <p class="booking-card__closed" role="status">{% include icon-calendar.html %}<span>{{ ooo_t.booking }}</span></p>
+      {% endif %}
+      <div class="booking-card__options{% if ooo %} is-closed{% endif %}">
         {% for option in site.data.booking.options %}
           {% assign label_key = "option_" | append: option.key %}
           {% assign cta_key = "cta_" | append: option.key %}
@@ -26,7 +29,12 @@
               <span class="booking-option__duration">{{ t.booking.duration_label }} : {{ option.duration }} {{ t.booking.duration_unit }}</span>
             </div>
             <span class="booking-option__price">{{ option.price }} &euro; <small>{{ t.booking.price_suffix }}</small></span>
+            {% if ooo %}
+            {% comment %} During a closure consultation.avocat.fr answers 404, so no link: a greyed-out label only. {% endcomment %}
+            <span class="btn btn--primary booking-option__cta is-disabled" aria-disabled="true" title="{{ ooo_t.booking }}">{{ t.booking[cta_key] }}</span>
+            {% else %}
             <a class="btn btn--primary booking-option__cta" href="{{ option.link }}" target="_blank" rel="noopener">{{ t.booking[cta_key] }}</a>
+            {% endif %}
           </div>
         {% endfor %}
       </div>

@@ -91,6 +91,11 @@ site and publishes it to GitHub Pages. Every pull request also runs a
 The custom domain is configured via the `CNAME` file at the repository root
 and the site's DNS records (unchanged by this redesign).
 
+## Maintenance
+
+Holiday closures (out of office) and other admin tasks: see
+[MAINTAINERS.md](MAINTAINERS.md).
+
 ## Framework version
 
 The site runs on Jekyll 4.3, the latest stable release, with only two small,
