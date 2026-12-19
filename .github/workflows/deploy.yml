@@ -3,7 +3,16 @@ name: Build and deploy site
 on:
   push:
     branches: ["gh-pages"]
+  # "Run workflow" button in the Actions tab: rebuild now (e.g. after
+  # changing the OUT_OF_OFFICE variable, see MAINTAINERS.md).
   workflow_dispatch:
+  # Nightly rebuild just after midnight French time, so the out-of-office
+  # banner turns on and off on the right day. GitHub cron runs in UTC:
+  # 22:05 UTC = 00:05 in summer (CEST), 23:05 UTC = 00:05 in winter (CET).
+  # The build itself works out the French date, so the extra run is harmless.
+  schedule:
+    - cron: "5 22 * * *"
+    - cron: "5 23 * * *"
 
 permissions:
   contents: read
@@ -35,6 +44,9 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+          # Closure periods, from the repository variable OUT_OF_OFFICE
+          # (see MAINTAINERS.md). Not set or empty = no closure shown.
+          OUT_OF_OFFICE: ${{ vars.OUT_OF_OFFICE }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
